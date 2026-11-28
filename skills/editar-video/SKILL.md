@@ -103,6 +103,7 @@ Cuando quien habla señala algo con la palabra ("mirá", "fijate", "acá", "este
 
 - El plano de recurso entra en esa palabra (o hasta 0,2 s después del gesto), dura lo que dura la descripción y se vuelve a la persona cuando retoma.
 - `editor senales` lista todas las señales de la pieza con su segundo y qué hay en pantalla. Revisarlas una por una **mirando el cuadro**: si hay imagen de recurso que corresponda, va ahí; si no hay, queda la persona y se anota.
+- **Buscar el recurso por lo que se ve, no por el nombre del archivo:** para "mostrá el verde", "acá la grúa" o la vista que se nombra, usar `buscar_imagen` (consulta en español: "la terraza con palmeras", "planos sobre la mesa"). Devuelve el archivo y el tramo exacto (desde, hasta, mejor segundo) para `agregar` con `entrada` y `salida`. Mirar el cuadro con `cuadros` antes de confirmar; si `coincide` es falso, es solo lo más parecido que hay.
 - Excepciones: el gancho y el llamado final se quedan con la cara. "Te voy a mostrar" es un anuncio: el recurso entra cuando empieza a mostrar.
 - En la entrega va la lista de señales con lo que se ve en cada una.
 
@@ -162,6 +163,14 @@ Un armado desde cero no se cierra en una pasada. Antes de dar el pedido por resu
 - **Cortes en J y L**: donde un corte entre dos tramos de la principal se siente salto (la voz arranca de golpe con la imagen nueva, o se corta la respiración del anterior), usar `corte_jl` (id del tramo que entra, tipo J o L, cuadros 4 a 10; 6 por defecto). J: se oye al que viene antes de verlo (sirve para entrar a una respuesta o un cambio de plano). L: se sigue oyendo el final del anterior sobre la imagen nueva (sirve para un recurso o una reacción). La pieza dura igual; solo se corre el sonido. `tipo: normal` lo saca.
 - **Pulso de la música**: con música, después de acomodarla, correr `cortes_al_pulso` (maxCuadros 3): devuelve los cortes que caen a 3 cuadros o menos de un golpe y se pueden correr sin romper una palabra, con las `ops` (alarga uno y acorta el otro, la pieza dura igual). Preparar, mirar `cuadros --preparado --cortes` y confirmar. No forzar un corte que corta una palabra.
 - La persona hace lo mismo a mano: "Sacar silencios" (con umbral, mínimo y aire, y lo que sale marcado en rojo), el selector de corte J o L en el inspector, "Cortar con clic" (C), S divide en el cabezal, Supr borra dejando el lugar y Mayús + Supr borra cerrando el hueco.
+
+## Material ordenado y @menciones
+
+- **Carpetas del material:** `organizar_material` agrupa los archivos en carpetas virtuales (no mueve originales): "A cámara", "Recursos", "Grabaciones de pantalla", "Fotos", "Audio y música", y por lugar si la imagen lo permite ("A cámara · obra", "Recursos · terraza"). `carpetas` las lista con el porqué de cada archivo; con `carpeta: "los recursos de la terraza"` devuelve solo esa. Lo que la persona movió o renombró a mano se respeta: no reordenar encima.
+- **Pedir por carpeta:** "usá los recursos de la terraza" → `carpetas` con ese nombre (o `buscar_imagen` con `carpeta`) y elegir de esos medios.
+- **@menciones:** un pedido con "@algo" trae `referencias` con ids exactos: `archivo` (medio y, si es una frase, desde y hasta), `carpeta` (sus medios), `tramo` o `texto` (id del ítem). Usar esos ids tal cual; no volver a buscar por nombre.
+- **Buscador de material de la persona:** si lo tiene instalado, `buscar_imagen` trae también `buscador` (sus carpetas indexadas, con etiquetas y si ya se usó). Preferir lo que no está usado; para usar uno, `sumar_medio` con su ruta. Al exportar una pieza que usó material de ahí, ofrecer `marcar_usado`.
+- La pantalla muestra en vivo cada herramienta que se llama ("Qué está haciendo la IA") y se abre sola la primera vez que se toca el proyecto: no hace falta llamar `abrir_pantalla` salvo que la persona la pida.
 
 ## Pedidos de corrección desde la pantalla
 

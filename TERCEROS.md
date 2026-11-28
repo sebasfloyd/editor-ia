@@ -16,6 +16,8 @@
 - **React** y **React DOM** (licencia MIT).
 - **ffmpeg / ffprobe**: ejecutables separados que se instalan con Homebrew o winget; no se distribuyen ni se enlazan.
 - **DeepFilterNet** (Hendrik Schröter, github.com/Rikorose/DeepFilterNet, v0.5.6): voz limpia, MIT o Apache-2.0. `instalar` baja el ejecutable oficial y verifica su huella.
+- **Buscador de material** (Ruptive AI, github.com/sebasfloyd/buscar-material, licencia MIT, commit e438011, versión 3.1.0): su motor está copiado sin cambios en `buscador/` (con su `LICENSE`) para la búsqueda por imagen y para buscar en las carpetas que la persona ya indexó. Las dependencias que usa (Transformers.js y el modelo SigLIP 2, Apache 2.0; sharp, Apache 2.0; ExifTool; ag-psd, MIT; heic-decode, ISC) no vienen con el editor: se bajan una sola vez en `~/.mente-ai/buscar-material`, el mismo entorno del buscador.
+- **Sello By Ruptive** (`pantalla/sello/orb.webp` y `orb-quieto.webp`): isotipo de Ruptive AI, propio.
 - **Whisper** (OpenAI, MIT) por `mlx_whisper` o `whisper.cpp`: transcripción local, con sus modelos.
 - El navegador sin interfaz que usa Remotion para exportar (Chrome Headless Shell, Google, licencia BSD).
 
