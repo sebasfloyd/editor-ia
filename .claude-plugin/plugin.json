@@ -1,0 +1,27 @@
+{
+  "name": "editor",
+  "version": "1.0.0",
+  "displayName": "Editor de video con IA",
+  "description": "Edita videos a partir de material crudo: transcribe, arma el corte por citas, subtítulos, música y voz limpia, exporta mp4 y lo lleva a CapCut. Todo corre en tu máquina.",
+  "author": {
+    "name": "Ruptive AI"
+  },
+  "homepage": "https://github.com/sebasfloyd/editor-ia",
+  "repository": "https://github.com/sebasfloyd/editor-ia",
+  "license": "SEE LICENSE IN LICENCIA.md",
+  "keywords": [
+    "video",
+    "reels",
+    "edicion",
+    "subtitulos",
+    "capcut"
+  ],
+  "mcpServers": {
+    "editor": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/bin/editor-mcp.mjs"
+      ]
+    }
+  }
+}

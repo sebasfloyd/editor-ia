@@ -1,0 +1,48 @@
+{
+ "nombre": "Neutra",
+ "fuentes": {
+  "titulares": "Geist",
+  "subtitulos": "Geist",
+  "texto": "Geist",
+  "archivos": [
+   {
+    "familia": "Geist",
+    "peso": 600,
+    "archivo": "fuentes/Geist-SemiBold.ttf"
+   },
+   {
+    "familia": "Geist",
+    "peso": 700,
+    "archivo": "fuentes/Geist-Bold.ttf"
+   },
+   {
+    "familia": "Geist",
+    "peso": 800,
+    "archivo": "fuentes/Geist-ExtraBold.ttf"
+   }
+  ]
+ },
+ "colores": {
+  "fondo": "#0C0C0D",
+  "blanco": "#FFFFFF",
+  "negro": "#0B0B0C",
+  "acento": "#FFFFFF",
+  "destacado": "#FFFFFF"
+ },
+ "subtitulos": {
+  "color": "#FFFFFF",
+  "colorActiva": "#FFE27A",
+  "contorno": "#0B0B0C",
+  "tamano": 58,
+  "mayusculas": false,
+  "estilo": "contorno",
+  "peso": 800
+ },
+ "cierre": {
+  "logo": "",
+  "nombre": "",
+  "url": "",
+  "fondo": "#0C0C0D",
+  "segundos": 0
+ }
+}

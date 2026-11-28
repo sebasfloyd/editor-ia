@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+proyectos/
+modelos/deepfilternet/
+biblioteca/musica/
+biblioteca/efectos/
+*.log
+.DS_Store

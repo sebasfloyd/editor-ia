@@ -1,0 +1,46 @@
+{
+ "nombre": "Neutra reel",
+ "fuentes": {
+  "titulares": "Montserrat",
+  "subtitulos": "Montserrat",
+  "texto": "Montserrat",
+  "archivos": [
+   {
+    "familia": "Montserrat",
+    "peso": 800,
+    "archivo": "fuentes/Montserrat-800.ttf"
+   },
+   {
+    "familia": "Montserrat",
+    "peso": 900,
+    "archivo": "fuentes/Montserrat-900.ttf"
+   }
+  ]
+ },
+ "colores": {
+  "fondo": "#0C0C0D",
+  "blanco": "#FFFFFF",
+  "negro": "#0B0B0C",
+  "acento": "#FFFFFF",
+  "destacado": "#FFE14D",
+  "amarillo": "#FFE14D"
+ },
+ "subtitulos": {
+  "color": "#FFFFFF",
+  "colorActiva": "#FFE14D",
+  "contorno": "#0B0B0C",
+  "tamano": 66,
+  "mayusculas": false,
+  "estilo": "contorno",
+  "peso": 900,
+  "animacion": "pop",
+  "y": 1438
+ },
+ "cierre": {
+  "logo": "",
+  "nombre": "",
+  "url": "",
+  "fondo": "#0C0C0D",
+  "segundos": 0
+ }
+}

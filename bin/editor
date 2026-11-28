@@ -1,0 +1,3 @@
+#!/bin/sh
+# Comando `editor` en el PATH (Mac, Linux y Git Bash en Windows).
+exec node "$(dirname "$0")/editor.mjs" "$@"

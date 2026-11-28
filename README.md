@@ -1,0 +1,69 @@
+# Editor de video con IA
+
+Le pasás el material crudo (lo que grabaste con el celular o la cámara) y el agente arma el video: transcribe, elige las mejores partes, saca silencios y muletillas, pone subtítulos, música y voz limpia, y te deja un mp4 listo. Si querés retocarlo, lo abre en CapCut o en su propia pantalla con línea de tiempo.
+
+Funciona en Mac y en Windows, desde **Claude Code** o desde **Codex**. Todo corre en tu máquina: tus videos no se suben a ningún servicio.
+
+## Instalarlo en Claude Code
+
+No hace falta cuenta de GitHub. Abrí la Terminal (Mac) o PowerShell (Windows), escribí `claude` y, adentro, estas cuatro líneas de a una:
+
+```
+/plugin marketplace add sebasfloyd/editor-ia
+/plugin install editor@ruptive
+/reload-plugins
+/editor:instalar
+```
+
+`/editor:instalar` revisa la máquina, te dice qué falta (Node 22, ffmpeg, el motor de transcripción, la voz limpia y el navegador que usa para exportar), te pregunta antes de instalar cada cosa y termina con una prueba corta. La primera vez tarda entre 5 y 20 minutos según la conexión. Si al final te pide `/reload-plugins`, escribilo.
+
+## Instalarlo en Codex
+
+Tampoco hace falta cuenta de GitHub. En la Terminal (Mac), de a una línea:
+
+```
+cd ~
+curl -L -o editor-ia.zip https://github.com/sebasfloyd/editor-ia/archive/refs/heads/main.zip
+unzip -q editor-ia.zip && mv editor-ia-main editor-ia
+cd editor-ia
+node bin/editor.mjs instalar
+node bin/editor.mjs codex-config --aplicar
+```
+
+En Windows (PowerShell):
+
+```
+cd ~
+Invoke-WebRequest https://github.com/sebasfloyd/editor-ia/archive/refs/heads/main.zip -OutFile editor-ia.zip
+Expand-Archive editor-ia.zip . ; Rename-Item editor-ia-main editor-ia
+cd editor-ia
+node bin/editor.mjs instalar
+node bin/editor.mjs codex-config --aplicar
+```
+
+Si no tenés Node: en Mac `brew install node` (si no tenés Homebrew, instalalo desde https://brew.sh), en Windows `winget install OpenJS.NodeJS.LTS`, y volvé a abrir la terminal. `codex-config --aplicar` suma el editor a la configuración de Codex (con una copia de respaldo del archivo anterior) y le da la guía de edición. Después cerrá y volvé a abrir Codex.
+
+## Qué le podés pedir
+
+- "Armá un reel con los videos de esta carpeta: /Users/vos/Desktop/crudos"
+- "Sacá las muletillas y los silencios largos"
+- "Poné subtítulos y un título al principio con lo que dice en el segundo 10"
+- "Hacelo de 30 segundos, quedate con lo más fuerte"
+- "Exportalo" (queda un mp4 en la carpeta `salidas/` del proyecto)
+- "Abrilo en CapCut" (con CapCut cerrado: aparece como borrador nuevo)
+- "Abrí la pantalla" para mirarlo y moverlo a mano (en Claude Code también: `/editor:abrir`)
+
+Los proyectos quedan en `Películas/EditorVideo` (Mac) o `Videos\EditorVideo` (Windows).
+
+## Qué pagás
+
+El editor no cobra aparte. Lo que usás es tu plan de Claude (Pro o Max) para Claude Code, o tu plan de ChatGPT para Codex. La transcripción, la voz limpia y el render corren en tu máquina, sin costo por uso. La música no viene incluida: usá la tuya (pedile al agente que la sume al proyecto).
+
+## Actualizarlo
+
+- **Claude Code:** `/plugin marketplace update ruptive`, después `/plugin update editor@ruptive` y `/reload-plugins`. Si te dice que falta algo, `/editor:instalar`.
+- **Codex:** bajá el zip de nuevo como en la instalación (reemplazando la carpeta `editor-ia`) y corré otra vez `node bin/editor.mjs instalar` y `node bin/editor.mjs codex-config --aplicar`.
+
+## Licencia
+
+El editor es de Ruptive AI. Podés instalarlo y usarlo, también para trabajos comerciales, pero no redistribuirlo ni venderlo: ver [LICENCIA.md](LICENCIA.md). Los componentes de terceros tienen sus propias licencias: ver [TERCEROS.md](TERCEROS.md). Remotion, el motor de render que se instala junto con el editor, es gratis para personas y equipos de hasta 3 personas; las empresas más grandes necesitan su licencia (remotion.pro).

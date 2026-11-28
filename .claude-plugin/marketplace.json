@@ -1,0 +1,15 @@
+{
+  "name": "ruptive",
+  "description": "Plugins de Ruptive AI",
+  "owner": {
+    "name": "Ruptive AI"
+  },
+  "plugins": [
+    {
+      "name": "editor",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Editor de video con IA: del material crudo al reel terminado, en tu máquina."
+    }
+  ]
+}
