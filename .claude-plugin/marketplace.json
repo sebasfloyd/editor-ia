@@ -1,15 +1,20 @@
 {
   "name": "ruptive",
-  "description": "Plugins de Ruptive AI",
+  "description": "Plugins de Ruptive",
   "owner": {
-    "name": "Ruptive AI"
+    "name": "Ruptive",
+    "url": "https://ruptiveai.com/?utm_source=editor-ia&utm_medium=claude-code"
   },
   "plugins": [
     {
       "name": "editor",
       "source": "./",
-      "version": "1.0.1",
-      "description": "Editor de video con IA: del material crudo al reel terminado, en tu máquina."
+      "version": "1.1.0",
+      "description": "Editor IA by Ruptive: del material crudo al reel terminado, en tu máquina.",
+      "author": {
+        "name": "Ruptive",
+        "url": "https://ruptiveai.com/?utm_source=editor-ia&utm_medium=claude-code"
+      }
     }
   ]
 }
