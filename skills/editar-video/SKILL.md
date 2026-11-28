@@ -24,6 +24,10 @@ El motor se maneja con las herramientas del servidor MCP `editor` (en Claude Cod
 13. **Como mucho 3 vueltas de control final.** Lo que siga fallando se le dice a la persona con el dato, no se sigue dando vueltas.
 14. **No puedo escuchar.** Lo digo, y reporto números: loudness, pico, coincidencia de la escucha automática, nivel por clip.
 
+## Licencia (prueba, marca de agua y pago)
+
+El editor tiene 7 días de prueba gratis con todo funcionando; lo que se exporta en la prueba lleva abajo la marca "Hecho con Editor IA". Al terminar la prueba se puede seguir editando y mirando, pero exportar pide licencia (USD 29 por mes; incluida con otras suscripciones de Ruptive y para clientes de implementación). Si una exportación falla con `licencia_requerida`, o la persona pregunta por la marca de agua o por pagar: llamar a la herramienta `licencia`, contarle el estado en una frase y pasarle el link para suscribirse. Cuando pegue la clave que le llegó por mail (empieza con `editor_`), activarla con `licencia` y `activar`. No esconder ni recortar la marca de agua.
+
 ## Procedimiento
 
 1. **Arranque.** `editor estado` y `editor memoria`: si hay sesiones anteriores, resumir en una línea dónde quedó. Proyecto nuevo: `nuevo_proyecto` con un nombre corto (va a la carpeta de proyectos del editor) o `editor nuevo --proyecto DIR --aspecto 9:16`; después `sumar_medio` con cada archivo o con la carpeta entera (`editor medio RUTA`): lo analiza una vez. Si la persona dice "abrilo en CapCut", `abrir_en_capcut`; si quiere verlo y tocarlo a mano, `abrir_pantalla`.
