@@ -121,6 +121,20 @@ Un armado desde cero no se cierra en una pasada. Antes de dar el pedido por resu
 8. **Mirar** la hoja de `cuadros --preparado --cortes` y corregir lo que se vea mal antes de confirmar.
 9. **Control con `criterios_reel`** (CLI `editor criterios`): gancho con texto grande en los primeros 2 s, ningún plano de más de 3 s, señales de mostrar con recurso, datos dichos en pantalla, música presente y agachada, cierre con la marca del proyecto, sin texto doble, sin negros y bordes limpios. Corregir lo que falle y volver a correrlo. Desde la pantalla el motor lo hace solo: plan (modelo fuerte), armado, y hasta 4 vueltas de control y corrección (modelo rápido); el pedido lo cierra el motor con el resultado.
 
+## Video generado con IA
+
+El editor no genera: incorpora lo que generó un conector que la persona tenga en su cliente (Higgsfield, fal.ai, ElevenLabs u otro por MCP) y lo mezcla con el material real y los gráficos.
+
+- **Cuándo conviene:** falta un recurso que no se grabó (la señal de mostrar quedó sin imagen), un plano imposible de filmar (aéreo, histórico, abstracto, un producto por dentro) o una apertura. No para reemplazar a la persona ni lo que sí está grabado.
+- **Primero el material real:** `buscar_imagen` con lo que tendría que verse (si está instalada), `cuadros` de cada medio y `biblioteca`. Solo si no hay, se genera.
+- **Con qué:** el conector de generación disponible en esta sesión. Si no hay ninguno, decirlo ("no tengo un conector de video con IA conectado; con Higgsfield o fal.ai lo puedo generar") y no inventar ni simular un clip.
+- **Qué no se genera:** personas reales identificables (ni la persona del video, ni famosos, ni clientes) y logos o marcas de terceros. Personas genéricas, lugares, objetos y fondos sí.
+- **Costo:** si el conector informa el precio o los créditos, avisarlo antes de generar. **Más de 3 clips en una tarea: pedir OK antes.** Pedidos cortos y del formato de la pieza (9:16 para reel, 3 a 5 s por clip).
+- **Al editor:** `sumar_medio` con `url` (la dirección https que devolvió el conector), `servicio`, `modelo`, `pedido` (el prompt usado) y `costo` si se sabe. Lo baja a `medios/` del proyecto, lo analiza y queda marcado "Generado con IA" en el material, en la pista y en la comparación de versiones. Una imagen fija entra como clip de `duracion` segundos con acercamiento lento (sacarlo con `movimiento: false`). Material real bajado de la web: `generadoConIa: false`.
+- **Cómo mezclar:** el clip generado va como plano de recurso (pista arriba de la principal, `silenciado`, `modo: "libre"`) igual que cualquier otro recurso; la voz y la cara siguen siendo lo grabado. Encima, textos y gráficos animados (`texto`, `grafico`) como en cualquier pieza. Una apertura generada puede ir en la principal antes de la primera toma.
+- **Pieza 100 % generada:** a partir de un guion, una escena generada por bloque del guion (en orden en la principal), voz generada (ElevenLabs) o la de la persona en audio, textos grandes en los datos, música agachada y el cierre de marca. Mismo control que un reel: `cuadros`, `ritmo`, `criterios_reel`.
+- Al entregar, decir qué partes son generadas con IA.
+
 ## Ritmo de reel
 
 - **Gancho en 2 s:** arrancar hablando, en plano cerrado, con un texto grande sacado de lo que dice.
