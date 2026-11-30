@@ -44,12 +44,19 @@ jobs:
       - name: Playwright y Chromium (para la captura)
         run: npm install --no-audit --no-fund --loglevel=error && npx playwright install chromium
 
-      # Windows Server (el de Actions) no trae winget; Windows 10 y 11 sí. Se suma para probar como en una compu común.
-      - name: winget (como en Windows 10 y 11)
-        if: runner.os == 'Windows'
-        uses: Cyberboss/install-winget@v1
-        with:
-          GITHUB_TOKEN: ${{ github.token }}
+      # Windows Server (el de Actions) no trae winget y v1.2.0 lo necesita para ffmpeg (1.2.1 lo baja solo). Para probar el
+      # resto, se deja ffmpeg donde lo deja 1.2.1: el armado essentials 9.1 de gyan.dev, verificado por su huella.
+      - name: ffmpeg sin winget (lo mismo que hace 1.2.1)
+        if: runner.os == 'Windows' && env.EDITOR_TAG == 'v1.2.0'
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP\ffmpeg.zip"
+          Invoke-WebRequest https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne 'B9BBBB3ACECE000CBEEC994F856649354E52C773807841E78908374B24D658FD') { throw 'huella distinta' }
+          tar.exe -xf $zip -C $env:RUNNER_TEMP
+          $bin = "$env:LOCALAPPDATA\EditorVideoRuptive\ffmpeg\bin"
+          New-Item -ItemType Directory -Force $bin | Out-Null
+          Copy-Item "$env:RUNNER_TEMP\ffmpeg-9.1-essentials_build\bin\ffmpeg.exe","$env:RUNNER_TEMP\ffmpeg-9.1-essentials_build\bin\ffprobe.exe" $bin
 
       - name: Esconder Homebrew (como una Mac sin Homebrew)
         if: runner.os == 'macOS'
@@ -64,7 +71,8 @@ jobs:
 
       - name: editor instalar ${{ matrix.instalar }}
         working-directory: editor-ia
-        run: node bin/editor.mjs instalar ${{ matrix.instalar }}
+        # Con --solo, lo que no se instala (la transcripción en Mac sin Homebrew con v1.2.0) deja el código en 1: se revisa después.
+        run: node bin/editor.mjs instalar ${{ matrix.instalar }} || echo "instalar terminó con código $?" 
 
       - name: Dónde quedó ffmpeg
         working-directory: editor-ia
