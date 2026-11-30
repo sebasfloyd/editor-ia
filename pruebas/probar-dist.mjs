@@ -128,7 +128,8 @@ if (afirmar(url, `la pantalla arranca (${url ?? salida.slice(-800)})`)) {
     const conocida = process.platform === 'win32' && process.env.EDITOR_TAG === 'v1.2.0';
     const entera = consigna.includes(texto);
     if (!entera && conocida) console.log('AVISO la consigna no llega entera: falla conocida de 1.2.0 en Windows (el atajo de npm nombra primero node.exe), arreglada para 1.2.1');
-    if (!(conocida ? true : afirmar(entera, 'la consigna llega entera (saltos de línea, comillas, % y &)')) || (!entera && conocida)) {
+    else afirmar(entera, 'la consigna llega entera (saltos de línea, comillas, % y &)');
+    if (!entera) {
       const i = consigna.indexOf('Pedido de prueba');
       console.log(`esperado: ${JSON.stringify(texto)}\nllegó:    ${JSON.stringify(consigna.slice(Math.max(0, i - 40), i + 160))}\nargumentos: ${rec.args.length} · ${JSON.stringify(rec.args.map((a) => a.slice(0, 40)))}`);
     }
