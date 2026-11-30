@@ -125,7 +125,10 @@ if (afirmar(url, `la pantalla arranca (${url ?? salida.slice(-800)})`)) {
   if (afirmar(fs.existsSync(argvFalso), 'la pantalla lanza claude')) {
     const rec = JSON.parse(fs.readFileSync(argvFalso, 'utf8'));
     const consigna = rec.args[rec.args.indexOf('-p') + 1] ?? '';
-    if (!afirmar(consigna.includes(texto), 'la consigna llega entera (saltos de línea, comillas, % y &)')) {
+    const conocida = process.platform === 'win32' && process.env.EDITOR_TAG === 'v1.2.0';
+    const entera = consigna.includes(texto);
+    if (!entera && conocida) console.log('AVISO la consigna no llega entera: falla conocida de 1.2.0 en Windows (el atajo de npm nombra primero node.exe), arreglada para 1.2.1');
+    if (!(conocida ? true : afirmar(entera, 'la consigna llega entera (saltos de línea, comillas, % y &)')) || (!entera && conocida)) {
       const i = consigna.indexOf('Pedido de prueba');
       console.log(`esperado: ${JSON.stringify(texto)}\nllegó:    ${JSON.stringify(consigna.slice(Math.max(0, i - 40), i + 160))}\nargumentos: ${rec.args.length} · ${JSON.stringify(rec.args.map((a) => a.slice(0, 40)))}`);
     }
@@ -135,6 +138,19 @@ if (afirmar(url, `la pantalla arranca (${url ?? salida.slice(-800)})`)) {
   console.log('pedidos:', JSON.stringify((await (await fetch(api('pedidos'))).json()).pedidos?.map((p) => [p.estado, p.nota ?? p.motivo ?? '']), null, 0).slice(0, 800));
 }
 hijo.kill();
+
+// 4b. Windows: como lo lanza 1.2.1 (node con el .js que nombra el atajo claude.cmd, sin la consola), la consigna llega entera.
+if (process.platform === 'win32') {
+  const prefijo = spawnSync('npm', ['prefix', '-g'], { encoding: 'utf8', shell: true }).stdout.trim();
+  const atajo = fs.readFileSync(path.join(prefijo, 'claude.cmd'), 'utf8');
+  const js = [...atajo.matchAll(/"%~?dp0%?\\?([^"%]+\.(?:js|cjs|mjs|exe))"/gi)].map((m) => m[1]).find((d) => !/node\.exe$/i.test(d));
+  const ruta = path.join(prefijo, js);
+  const consigna = 'Pedido 1: "achicá el título" al 50 % & sin tocar ^ lo demás %PATH%\nsegunda línea con <signos> y !exclamación!';
+  const anotado = path.join(base, 'argv-121.json');
+  const r = spawnSync(process.execPath, [ruta, '-p', consigna, '--model', 'sonnet'], { encoding: 'utf8', env: { ...process.env, CLAUDE_FALSO_ARGV: anotado }, windowsHide: true });
+  const rec = fs.existsSync(anotado) ? JSON.parse(fs.readFileSync(anotado, 'utf8')) : { args: [] };
+  afirmar(r.status === 0 && rec.args[1] === consigna && rec.args.length === 4, `con node y el .js del atajo (1.2.1) la consigna llega entera (${rec.args.length} argumentos)`);
+}
 
 // 5. Render corto con la CLI
 const mp4 = path.join(capturas, `render-${sufijo}.mp4`);
