@@ -1,6 +1,8 @@
 # Prueba la distribución PUBLICADA del Editor IA (el tag de abajo) en Windows real y en Mac sin Homebrew (ARM e Intel):
 # editor instalar --sí (con su render de 3 s), diagnostico, MCP, pantalla con Playwright y captura, el agente claude por
 # npm (uno falso con respuesta fija: en Windows es claude.cmd) lanzado por un pedido de la pantalla, y un render corto.
+# En Mac, v1.2.0 no instala la transcripción sin Homebrew (llega en 1.2.1): se instalan ffmpeg y el navegador, y el
+# render corto lo hace la prueba con un proyecto sin transcribir.
 # Corre al cambiar este archivo o las pruebas en la rama "herramientas" (para probar otra versión, cambiar EDITOR_TAG).
 name: Probar la distribución
 
@@ -20,8 +22,8 @@ jobs:
       matrix:
         include:
           - { runner: windows-latest, nombre: windows, instalar: '--sí --modelo-whisper base' }
-          - { runner: macos-latest, nombre: mac-arm-sin-homebrew, instalar: '--sí --solo ffmpeg,navegador,prueba' }
-          - { runner: macos-15-intel, nombre: mac-intel-sin-homebrew, instalar: '--sí --solo ffmpeg,navegador,prueba' }
+          - { runner: macos-latest, nombre: mac-arm-sin-homebrew, instalar: '--sí --solo ffmpeg,navegador' }
+          - { runner: macos-15-intel, nombre: mac-intel-sin-homebrew, instalar: '--sí --solo ffmpeg,navegador' }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
     defaults:
@@ -41,6 +43,13 @@ jobs:
 
       - name: Playwright y Chromium (para la captura)
         run: npm install --no-audit --no-fund --loglevel=error && npx playwright install chromium
+
+      # Windows Server (el de Actions) no trae winget; Windows 10 y 11 sí. Se suma para probar como en una compu común.
+      - name: winget (como en Windows 10 y 11)
+        if: runner.os == 'Windows'
+        uses: Cyberboss/install-winget@v1
+        with:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Esconder Homebrew (como una Mac sin Homebrew)
         if: runner.os == 'macOS'
