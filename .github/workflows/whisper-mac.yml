@@ -49,7 +49,7 @@ jobs:
           gzip -9 -c build/bin/whisper-cli > salida/whisper-cli-darwin-${{ matrix.arch }}.gz
           cd salida && shasum -a 256 whisper-cli-darwin-${{ matrix.arch }}.gz | tee whisper-cli-darwin-${{ matrix.arch }}.gz.sha256
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: whisper-cli-darwin-${{ matrix.arch }}
           path: salida/*
@@ -65,7 +65,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: whisper-cli-darwin-${{ matrix.arch }}
           path: salida
@@ -101,7 +101,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: whisper-cli-darwin-*
           merge-multiple: true
