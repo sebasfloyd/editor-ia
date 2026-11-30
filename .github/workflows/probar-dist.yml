@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 env:
-  EDITOR_TAG: v1.2.0
+  EDITOR_TAG: v1.2.1
 
 jobs:
   probar:
@@ -22,8 +22,8 @@ jobs:
       matrix:
         include:
           - { runner: windows-latest, nombre: windows, instalar: '--sí --modelo-whisper base' }
-          - { runner: macos-latest, nombre: mac-arm-sin-homebrew, instalar: '--sí --solo ffmpeg,navegador' }
-          - { runner: macos-15-intel, nombre: mac-intel-sin-homebrew, instalar: '--sí --solo ffmpeg,navegador' }
+          - { runner: macos-latest, nombre: mac-arm-sin-homebrew, instalar: '--sí --solo ffmpeg,navegador,transcripcion' }
+          - { runner: macos-15-intel, nombre: mac-intel-sin-homebrew, instalar: '--sí --solo ffmpeg,navegador,transcripcion' }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
     defaults:
