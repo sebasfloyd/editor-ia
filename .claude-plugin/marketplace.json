@@ -9,7 +9,7 @@
     {
       "name": "editor",
       "source": "./",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "description": "Editor IA by Ruptive: del material crudo al reel terminado, en tu máquina.",
       "author": {
         "name": "Ruptive",

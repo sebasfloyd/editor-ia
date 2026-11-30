@@ -123,6 +123,8 @@ Nunca contestar "no hay música" sin correr `buscar_musica` (CLI `editor buscar-
 
 Para cambiar la música: `musica_alternativa` con el medio nuevo (la actual queda silenciada al lado, sin borrar, y la persona compara; la nueva cubre hasta el final real de la pieza, cierre incluido, y si el tema no alcanza se repite con fundido: decir lo que dice el recibo, no "cubre toda la pieza" si no es así, porque al cerrar el pedido se mide); si pidió reemplazarla, borrar el clip actual y poner la nueva con `audio` (`agacharBajoVoz: true`, cubriendo la pieza). Después `cortes_al_pulso`. Ofrecer dos o tres opciones con su estilo cuando el pedido es abierto ("para probar"); elegir una sola cuando es claro. En la pantalla, Material → Música lista lo mismo, con Escuchar, Sumar y Poner.
 
+**Estilo del cliente.** Si `estado` trae `estilo` (se guardó con "Guardar como estilo" y vive en la marca del proyecto), respetalo en todo lo que sumes: colores, tipografías y logo de la marca, subtítulos con sus palabras por pantalla y alto, cada gráfico con las props de ese tipo que trae el estilo, y la música de referencia primero (del catálogo o la biblioteca; si era del proyecto original, algo parecido). Solo se aparta si el pedido lo dice.
+
 ## Volumen de la música y voz limpia
 
 - **Nivel de la música:** lo pone el objetivo `musica.bajoLaVozDb` (marca del proyecto en `audio.musica`, o la línea de tiempo con `ajustes` → `audio.musica`). Por defecto 7 dB en reels y 9 en horizontal. Para subirla o bajarla, `ganancia` de la **pista** (`{ "op": "ganancia", "pista": "A1", "db": 2 }` = 2 dB más cerca de la voz), no del clip: con objetivo, la ganancia de cada clip de música solo reparte entre temas. `null` vuelve al modo viejo (manda la ganancia del clip).
