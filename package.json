@@ -1,0 +1,6 @@
+{
+  "name": "editor-ia-herramientas",
+  "private": true,
+  "description": "Pruebas de la distribución publicada del Editor IA en Windows y Mac sin Homebrew (Actions).",
+  "dependencies": { "playwright": "1.65.1" }
+}

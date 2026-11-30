@@ -90,8 +90,7 @@ jobs:
           say -v '?' | grep -i -E 'es_|spanish' | head -5 || true
           VOZ=$(say -v '?' | grep -E 'es_(MX|ES|AR)' | head -1 | sed -E 's/ +[a-z]{2}_[A-Z]{2}.*//')
           echo "voz: ${VOZ:-por defecto}"
-          say ${VOZ:+-v "$VOZ"} -o frase.aiff --data-format=LEI16@16000 "Hola, esta es una prueba del editor de video en español."
-          afconvert -f WAVE -d LEI16@16000 -c 1 frase.aiff frase.wav
+          say ${VOZ:+-v "$VOZ"} -o frase.wav --file-format=WAVE --data-format=LEI16@16000 "Hola, esta es una prueba del editor de video en español."
           ./whisper-cli -m ggml-base.bin -f frase.wav -l es -np -otxt -of frase
           cat frase.txt
           grep -i -E 'prueba|editor|video' frase.txt

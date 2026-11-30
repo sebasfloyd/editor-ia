@@ -1,0 +1,7 @@
+{
+  "name": "claude-falso",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Un claude de mentira para probar en Windows que el editor lo encuentra (claude.cmd) y lo lanza, sin gastar.",
+  "bin": { "claude": "cli.js" }
+}

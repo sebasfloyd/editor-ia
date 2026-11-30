@@ -1,0 +1,81 @@
+# Prueba la distribución PUBLICADA del Editor IA (el tag de abajo) en Windows real y en Mac sin Homebrew (ARM e Intel):
+# editor instalar --sí (con su render de 3 s), diagnostico, MCP, pantalla con Playwright y captura, el agente claude por
+# npm (uno falso con respuesta fija: en Windows es claude.cmd) lanzado por un pedido de la pantalla, y un render corto.
+# Corre al cambiar este archivo o las pruebas en la rama "herramientas" (para probar otra versión, cambiar EDITOR_TAG).
+name: Probar la distribución
+
+on:
+  push:
+    branches: [herramientas]
+    paths: ['.github/workflows/probar-dist.yml', 'pruebas/**']
+  workflow_dispatch:
+
+env:
+  EDITOR_TAG: v1.2.0
+
+jobs:
+  probar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: windows-latest, nombre: windows, instalar: '--sí --modelo-whisper base' }
+          - { runner: macos-latest, nombre: mac-arm-sin-homebrew, instalar: '--sí --solo ffmpeg,navegador,prueba' }
+          - { runner: macos-15-intel, nombre: mac-intel-sin-homebrew, instalar: '--sí --solo ffmpeg,navegador,prueba' }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EDITOR_TAG }}
+          path: editor-ia
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Playwright y Chromium (para la captura)
+        run: npm install --no-audit --no-fund --loglevel=error && npx playwright install chromium
+
+      - name: Esconder Homebrew (como una Mac sin Homebrew)
+        if: runner.os == 'macOS'
+        run: |
+          for d in /opt/homebrew /usr/local/Homebrew; do if [ -d "$d" ]; then sudo mv "$d" "$d-oculto"; fi; done
+          for b in brew ffmpeg ffprobe whisper-cli pipx mlx_whisper; do if [ -e "/usr/local/bin/$b" ]; then sudo mv "/usr/local/bin/$b" "/usr/local/bin/$b-oculto"; fi; done
+          echo "brew: $(command -v brew || echo no hay) · ffmpeg: $(command -v ffmpeg || echo no hay)"
+
+      - name: Dependencias de la distribución (como la persona)
+        working-directory: editor-ia
+        run: npm ci --omit=dev --no-audit --no-fund --loglevel=error
+
+      - name: editor instalar ${{ matrix.instalar }}
+        working-directory: editor-ia
+        run: node bin/editor.mjs instalar ${{ matrix.instalar }}
+
+      - name: Dónde quedó ffmpeg
+        working-directory: editor-ia
+        run: |
+          node bin/editor.mjs instalar --revisar || true
+          if [ "$RUNNER_OS" = macOS ]; then ls -la "$HOME/Library/Application Support/EditorVideoRuptive/ffmpeg/bin" && xattr -l "$HOME/Library/Application Support/EditorVideoRuptive/ffmpeg/bin/ffmpeg" && codesign -dv "$HOME/Library/Application Support/EditorVideoRuptive/ffmpeg/bin/ffmpeg" 2>&1 | head -5 || true; fi
+
+      - name: claude falso por npm (en Windows, claude.cmd)
+        run: |
+          npm install -g ./pruebas/claude-falso --no-audit --no-fund --loglevel=error
+          if [ "$RUNNER_OS" = Windows ]; then ls "$(npm prefix -g)" | grep -i claude; fi
+          claude --version
+
+      - name: diagnostico, MCP, pantalla con captura, agente y render corto
+        run: node pruebas/probar-dist.mjs --dist editor-ia --capturas capturas --puerto 47931
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-${{ matrix.nombre }}
+          path: capturas
+          if-no-files-found: ignore
+          retention-days: 7
