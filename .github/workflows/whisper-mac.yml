@@ -1,0 +1,121 @@
+# Arma whisper-cli (whisper.cpp, versión fija) para Mac ARM (con Metal) e Intel, lo prueba transcribiendo una frase en
+# español en una Mac sin Homebrew y lo publica como release de herramientas con su SHA-256 (nunca como latest).
+# Corre al subir a la rama "herramientas" o a mano.
+name: whisper.cpp para Mac
+
+on:
+  push:
+    branches: [herramientas]
+    paths: ['.github/workflows/whisper-mac.yml']
+  workflow_dispatch:
+
+env:
+  WHISPER_TAG: b5907
+  RELEASE_TAG: herramientas-whisper-1
+
+jobs:
+  armar:
+    strategy:
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: arm64
+            cmake: -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+          - runner: macos-15-intel
+            arch: x64
+            cmake: -DGGML_METAL=OFF -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - name: Bajar whisper.cpp ${{ env.WHISPER_TAG }}
+        run: git clone --quiet --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp.git src && git -C src log -1 --format='%H %s'
+
+      - name: Armar whisper-cli (estático, sin dependencias fuera del sistema)
+        run: |
+          cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF \
+            -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DWHISPER_SDL2=OFF -DWHISPER_CURL=OFF ${{ matrix.cmake }}
+          cmake --build build --config Release --target whisper-cli -j 4
+          file build/bin/whisper-cli
+          otool -L build/bin/whisper-cli
+          codesign -dv build/bin/whisper-cli || true
+          if otool -L build/bin/whisper-cli | tail -n +2 | grep -v -E '^\s+(/usr/lib/|/System/Library/)'; then echo "depende de algo fuera del sistema"; exit 1; fi
+
+      - name: Firma ad hoc (el chip Apple no corre binarios sin firma)
+        run: codesign --force --sign - build/bin/whisper-cli && codesign --verify --verbose build/bin/whisper-cli
+
+      - name: Empaquetar con su SHA-256
+        run: |
+          mkdir -p salida
+          gzip -9 -c build/bin/whisper-cli > salida/whisper-cli-darwin-${{ matrix.arch }}.gz
+          cd salida && shasum -a 256 whisper-cli-darwin-${{ matrix.arch }}.gz | tee whisper-cli-darwin-${{ matrix.arch }}.gz.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whisper-cli-darwin-${{ matrix.arch }}
+          path: salida/*
+          retention-days: 7
+
+  probar:
+    needs: armar
+    strategy:
+      matrix:
+        include:
+          - { runner: macos-latest, arch: arm64 }
+          - { runner: macos-15-intel, arch: x64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: whisper-cli-darwin-${{ matrix.arch }}
+          path: salida
+
+      - name: Esconder Homebrew (como una Mac sin Homebrew)
+        run: |
+          for d in /opt/homebrew /usr/local/Homebrew; do if [ -d "$d" ]; then sudo mv "$d" "$d-oculto"; fi; done
+          for b in brew ffmpeg whisper-cli; do if [ -e "/usr/local/bin/$b" ]; then sudo mv "/usr/local/bin/$b" "/usr/local/bin/$b-oculto"; fi; done
+          echo "brew: $(command -v brew || echo no hay)"
+
+      - name: Verificar la suma, descomprimir, sacar la cuarentena y transcribir una frase en español
+        run: |
+          cd salida
+          shasum -a 256 -c whisper-cli-darwin-${{ matrix.arch }}.gz.sha256
+          gunzip -c whisper-cli-darwin-${{ matrix.arch }}.gz > whisper-cli && chmod 755 whisper-cli
+          # Como si la hubiera bajado un navegador: con cuarentena. El editor la saca después de verificar la suma.
+          xattr -w com.apple.quarantine "0081;$(printf %x $(date +%s));Safari;" whisper-cli
+          xattr -d com.apple.quarantine whisper-cli
+          codesign --verify --verbose whisper-cli
+          curl -sSL -o ggml-base.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
+          echo "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe  ggml-base.bin" | shasum -a 256 -c
+          say -v '?' | grep -i -E 'es_|spanish' | head -5 || true
+          VOZ=$(say -v '?' | grep -E 'es_(MX|ES|AR)' | head -1 | sed -E 's/ +[a-z]{2}_[A-Z]{2}.*//')
+          echo "voz: ${VOZ:-por defecto}"
+          say ${VOZ:+-v "$VOZ"} -o frase.aiff --data-format=LEI16@16000 "Hola, esta es una prueba del editor de video en español."
+          afconvert -f WAVE -d LEI16@16000 -c 1 frase.aiff frase.wav
+          ./whisper-cli -m ggml-base.bin -f frase.wav -l es -np -otxt -of frase
+          cat frase.txt
+          grep -i -E 'prueba|editor|video' frase.txt
+
+  publicar:
+    needs: probar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: whisper-cli-darwin-*
+          merge-multiple: true
+          path: salida
+      - name: Release de herramientas (no es latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd salida && cat *.sha256 > SHA256SUMS.txt && cat SHA256SUMS.txt
+          NOTAS="whisper-cli de whisper.cpp ${WHISPER_TAG} (MIT, https://github.com/ggml-org/whisper.cpp) para Mac, armado en Actions (run ${GITHUB_RUN_ID}). arm64 con Metal, x64 sin Metal. Un solo archivo sin dependencias fuera del sistema, firma ad hoc. Lo baja el Editor IA cuando la Mac no tiene Homebrew y verifica la suma SHA-256."
+          if gh release view "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --clobber whisper-cli-darwin-*.gz SHA256SUMS.txt
+          else
+            gh release create "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title "Herramientas: whisper.cpp ${WHISPER_TAG} para Mac" --notes "$NOTAS" whisper-cli-darwin-*.gz SHA256SUMS.txt
+          fi
