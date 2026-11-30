@@ -83,7 +83,7 @@ jobs:
       - name: claude falso por npm (en Windows, claude.cmd)
         run: |
           npm install -g ./pruebas/claude-falso --no-audit --no-fund --loglevel=error
-          if [ "$RUNNER_OS" = Windows ]; then ls "$(npm prefix -g)" | grep -i claude; fi
+          if [ "$RUNNER_OS" = Windows ]; then ls "$(npm prefix -g)" | grep -i claude; cat "$(npm prefix -g)/claude.cmd"; fi
           claude --version
 
       - name: diagnostico, MCP, pantalla con captura, agente y render corto

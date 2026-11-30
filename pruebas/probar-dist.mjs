@@ -125,7 +125,10 @@ if (afirmar(url, `la pantalla arranca (${url ?? salida.slice(-800)})`)) {
   if (afirmar(fs.existsSync(argvFalso), 'la pantalla lanza claude')) {
     const rec = JSON.parse(fs.readFileSync(argvFalso, 'utf8'));
     const consigna = rec.args[rec.args.indexOf('-p') + 1] ?? '';
-    afirmar(consigna.includes(texto), 'la consigna llega entera (saltos de línea, comillas, % y &)');
+    if (!afirmar(consigna.includes(texto), 'la consigna llega entera (saltos de línea, comillas, % y &)')) {
+      const i = consigna.indexOf('Pedido de prueba');
+      console.log(`esperado: ${JSON.stringify(texto)}\nllegó:    ${JSON.stringify(consigna.slice(Math.max(0, i - 40), i + 160))}\nargumentos: ${rec.args.length} · ${JSON.stringify(rec.args.map((a) => a.slice(0, 40)))}`);
+    }
     afirmar(rec.args.includes('--mcp-config'), 'con la configuración del MCP');
   }
   await new Promise((s) => setTimeout(s, 5000));
