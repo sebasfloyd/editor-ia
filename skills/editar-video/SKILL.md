@@ -7,6 +7,46 @@ description: "Edita un video a partir de material crudo con el editor de video d
 
 El motor se maneja con las herramientas del servidor MCP `editor` (en Claude Code las instala el plugin; en Codex, `editor codex-config`), que tienen los mismos nombres que los comandos de la CLI: `estado`, `nuevo_proyecto`, `sumar_medio`, `transcripcion`, `preparar`, `confirmar`, `cuadros`, `medir`, `exportar`, `control_final`, `abrir_pantalla`, `abrir_en_capcut` y demás. Si no están, la misma CLI: `editor <comando> --json` (si `editor` no está en el PATH: `node "${CLAUDE_PLUGIN_ROOT}/bin/editor.mjs" <comando>`). Si una herramienta dice que falta algo instalado (`editor_no_instalado`, `FALTA`, `sin_transcriptor`), no improvisar: decirle a la persona que corra `/editor:instalar` en Claude Code (o `editor instalar` en la terminal) y parar ahí. La línea de tiempo es `timeline.json`: se cambia con operaciones, en dos tiempos (preparar, confirmar). **Un recibo prueba que se guardó, no que se ve bien: se mira y se mide antes de confirmar y antes de entregar.**
 
+### Comandos de la CLI y su herramienta MCP
+
+Esta guía nombra los pasos como comandos de la CLI (`editor <comando>`). Con el servidor MCP se usa la herramienta de la columna de la derecha; la pantalla del editor corre al agente solo con MCP, sin terminal, así que ahí vale siempre la herramienta.
+
+| Comando de la CLI | Herramienta MCP |
+|---|---|
+| `editor estado` | `estado` |
+| `editor nuevo` | `nuevo_proyecto` |
+| `editor medio` | `sumar_medio` |
+| `editor transcripcion` | `transcripcion` |
+| `editor mapa` | `transcripcion` (con `desde` y `hasta`) y `buscar` |
+| `editor dichas` | `dichas` |
+| `editor tomas` | `tomas` |
+| `editor ver` | `ver_linea_de_tiempo` |
+| `editor preparar` / `editor confirmar` / `editor aplicar` | `preparar` / `confirmar` / `aplicar` |
+| `editor guion` | sin herramienta: ubicar cada frase con `ubicar_cita` o `transcripcion` y armar con la operación `cortar_por_cita` en `preparar` |
+| `editor bordes` | sin herramienta: mirar los bordes dudosos con `vista_de_tiempo` y `cuadros` con `cortes: true` |
+| `editor escenas` | sin herramienta: `cuadros` en los tiempos que interesan |
+| `editor caras` | `caras` |
+| `editor cuadro-fuente` | `cuadro_fuente` |
+| `editor encuadrar` | `encuadrar` |
+| `editor emparejar-color` | `emparejar_color` |
+| `editor sincronizar-musica` | `sincronizar_musica` |
+| `editor buscar-musica` | `buscar_musica` |
+| `editor cuadros` | `cuadros` |
+| `editor vista` | `vista_de_tiempo` |
+| `editor medir` | `medir` |
+| `editor nivelar` | `nivelar` |
+| `editor ritmo` | `ritmo` |
+| `editor senales` | `senales` |
+| `editor criterios` | `criterios_reel` |
+| `editor control` | `control_final` |
+| `editor plantillas` | `plantillas_graficos` |
+| `editor exportar` | `exportar` |
+| `editor pantalla` | `abrir_pantalla` |
+| `editor pedidos` / `editor pedido-resolver` | `pedidos` / `pedido_resolver` |
+| `editor memoria` | `memoria` |
+| `editor instalar` | `instalar_dependencias` |
+| `editor codex-config` | sin herramienta: se corre una vez en la terminal para conectar Codex |
+
 ## Reglas duras
 
 1. **Nunca cortar adentro de una palabra.** Los tramos se arman con `cortar_por_cita`; un borde a mano va siempre sobre un silencio de la vista.
@@ -34,7 +74,7 @@ El editor tiene 7 días de prueba gratis con todo funcionando; lo que se exporta
 2. **Mapa del material.** `editor mapa --medio m1` para ubicarse y `editor transcripcion --medio m1 [--desde --hasta]` como lectura principal (frases con tiempos). `editor tomas` si hay frases repetidas: elegir la mejor toma y descartar los arranques en falso. El mapa orienta, no prueba: toda afirmación se verifica en la transcripción o en un cuadro.
 3. **Plan.** Una idea completa: gancho (lo primero que se oye y se lee, en 3 s), desarrollo, cierre. Anotar cada tramo como cita textual con su segundo aproximado y la duración estimada. Dejar afuera lo que no se entiende sin contexto.
 4. **Encuadre.** `editor caras --medio m1 --t S` en dos o tres momentos (la gente se mueve) y `editor cuadro-fuente --recorte x,y,w,h` para ver el recorte. Elegir `encuadre` (píxeles del original) y `caja` (píxeles del lienzo). Subtítulos fuera de la cara.
-5. **Armado por citas.** Un archivo de operaciones con un `cortar_por_cita` por tramo (más `subtitulos`, `grafico titulo`, `grafico cierre` con `inicio: "final"`). `editor preparar --ops X.json --revision N` y leer el recibo entero:
+5. **Armado por citas.** Un archivo de operaciones con un `cortar_por_cita` por tramo (más `subtitulos`, `grafico titulo` con `estilo` explícito (`grande` o `sutil`), `grafico cierre` con `inicio: "final"`). `editor preparar --ops X.json --revision N` y leer el recibo entero:
    - `bordes pegado`: no había silencio; mirar ese borde.
    - `pausa de N s adentro de la cita`: partir la cita en dos (o `dividir` y `recortar`).
    - `sonido sin transcribir`: muletilla; partir ahí.
@@ -71,12 +111,24 @@ El editor tiene 7 días de prueba gratis con todo funcionando; lo que se exporta
 - **Música:** solo una pista ya aprobada. `audio` con `agacharBajoVoz` y sin tocar la ganancia del clip: la mezcla la lleva sola a 7 dB bajo la voz en reels (9 en horizontal). Ver "Volumen de la música y voz limpia".
 - **Material rotado** (celular o cámara en vertical): el análisis lo endereza una vez; verificar la orientación en la hoja de cuadros.
 
+## De dónde sacar la música
+
+Nunca contestar "no hay música" sin correr `buscar_musica` (CLI `editor buscar-musica`). Para pedidos como "cambiá la música por otra", "algo más tranqui", "con más energía" o "como la actual pero distinta", pasarle el pedido tal cual en `estilo`: interpreta sinónimos (tranqui, chill, movida, power, lo-fi, corporativa…), ordena por parecido y deja afuera la que ya suena (sale aparte en `actual`). Orden para elegir:
+
+1. **Lo que el proyecto ya tiene:** opciones con fuente `proyecto` (audios importados que la línea de tiempo no usa). Se ponen directo con `audio`.
+2. **La biblioteca local:** fuente `biblioteca`, se suma con `sumar_de_biblioteca`.
+3. **El catálogo descargable:** fuente `catalogo` (música instrumental libre para videos, con licencia y crédito si lo pide). `bajar_musica` con su `id` la baja de la fuente, la suma al proyecto y deja el crédito en `creditos.json`. Si la licencia pide crédito, decirle a la persona qué texto va en la descripción. Si no hay internet, lo dice: seguir con 1 o 2.
+4. **Generar:** solo si tenés un conector de música (ElevenLabs u otro): pasar `generarCon` para recibir un prompt sugerido, generarla y traerla con `sumar_medio` url.
+5. **Pedirle un archivo a la persona:** solo si nada de lo anterior alcanza.
+
+Para cambiar la música: `musica_alternativa` con el medio nuevo (la actual queda silenciada al lado, sin borrar, y la persona compara); si pidió reemplazarla, borrar el clip actual y poner la nueva con `audio` (`agacharBajoVoz: true`, cubriendo la pieza). Después `cortes_al_pulso`. Ofrecer dos o tres opciones con su estilo cuando el pedido es abierto ("para probar"); elegir una sola cuando es claro. En la pantalla, Material → Música lista lo mismo, con Escuchar, Sumar y Poner.
+
 ## Volumen de la música y voz limpia
 
 - **Nivel de la música:** lo pone el objetivo `musica.bajoLaVozDb` (marca del proyecto en `audio.musica`, o la línea de tiempo con `ajustes` → `audio.musica`). Por defecto 7 dB en reels y 9 en horizontal. Para subirla o bajarla, `ganancia` de la **pista** (`{ "op": "ganancia", "pista": "A1", "db": 2 }` = 2 dB más cerca de la voz), no del clip: con objetivo, la ganancia de cada clip de música solo reparte entre temas. `null` vuelve al modo viejo (manda la ganancia del clip).
 - **Agachado:** suave por defecto (ratio 2, entra en 120 ms, vuelve en 1 s); se cambia en `audio.musica.agachado`.
 - **Medir siempre:** `editor medir` → `musica.bajoLaVozDb` tiene que quedar a ±1 dB del objetivo (`objetivoMusica`). Menos de 5: tapa la voz; más de 12: no se oye.
-- **Voz limpia:** encendida por defecto en `media` (reductor DeepFilterNet, pasa altos, presencia, de-esser y nivel parejo entre clips). `audio.voz.limpieza`: `suave` | `media` | `fuerte` | `apagada` (en la marca o con `ajustes`). `fuerte` solo con mucho ambiente (obra, viento, aire acondicionado) y medido: si la escucha baja de coincidencia, volver a `media`. `editor medir` informa `vozLimpia.motor`: si dice `rnnoise` o `ffmpeg`, falta DeepFilterNet (`npm run instalar:voz`).
+- **Voz limpia:** encendida por defecto en `media` (reductor DeepFilterNet, pasa altos, presencia, de-esser y nivel parejo entre clips). `audio.voz.limpieza`: `suave` | `media` | `fuerte` | `apagada` (en la marca o con `ajustes`). `fuerte` solo con mucho ambiente (obra, viento, aire acondicionado) y medido: si la escucha baja de coincidencia, volver a `media`. `editor medir` informa `vozLimpia.motor`: si dice `rnnoise` o `ffmpeg`, falta DeepFilterNet: instalarlo con la herramienta `instalar_dependencias` (primero sin confirmar para ver qué falta, y con el OK de la persona) o con `editor instalar --solo voz` en la terminal.
 - **En la pantalla:** al elegir el clip de música aparece "Volumen de la música": suena en vivo mientras se mueve y se guarda al soltar (una revisión). Con un rango marcado en la regla, "Voz limpia → Antes / Después" escucha ese tramo crudo y limpio, al mismo volumen.
 
 ## El final y el arranque de la pieza (regla)
@@ -101,6 +153,19 @@ Cuando un texto grande (gancho, dato, llamado) muestra palabras que se están di
 
 Si hay logo del cliente y está autorizado, **en la mención de la marca va el logo, no el nombre escrito**: `destacar` con `logo: true` sobre la cita donde se la nombra. Va sobre una pastilla clara (logo oscuro) u oscura (logo claro), no más ancho que su resolución, en la zona segura y sin tapar la cara. En ese momento no hay subtítulo del nombre. El color del logo es del logo: el acento de subtítulos y datos se define aparte en la marca del proyecto.
 
+## Intros, separadores y motion graphics
+
+Pedidos como "una intro copada con motion graphics", "un zócalo con mi nombre", "separá las partes" o "un llamado al final" se resuelven con plantillas de Remotion que ya usan la marca del proyecto (colores, tipografía, logo). `plantillas_graficos` (CLI `editor plantillas`) da cada una con sus props, duración sugerida y una operación de ejemplo. Nunca contestar que el motor no puede hacer una intro.
+
+- **Intro** = un tramo nuevo antes de la voz, no cambiar el texto del gancho. Abrir un espacio al principio corriendo todo lo que sigue (la operación que inserta espacio, ver `operaciones`) y poner ahí `grafico` `intro` (título de 2 a 7 palabras con `resaltado`, `bajada?`, `estilo` cinetico | revelado | minimal; 2 a 3,5 s) o `revelado_logo` (2 a 3 s). Los dos son de pantalla completa: dibujan su fondo y el motor no avisa hueco. El título sale del material o de lo que pidió la persona.
+- **`separador`**: "01 · Precios" entre partes. A pantalla completa en un espacio propio, o `sobreVideo: true` como barrido de color encima del corte (1,2 a 2 s).
+- **`llamado`**: el pedido final (texto, `boton`, `usuario`) a pantalla completa después de la voz, o `sobreVideo: true` sobre los últimos segundos.
+- **`golpe`**: 6 a 12 cuadros de barrido o destello del color de la marca para marcar un corte con energía; centrado en el corte. Uno o dos por pieza, no en cada corte.
+- **`zocalo`**: nombre y rol, entra con una barra que barre; en el primer plano de quien habla, lejos del subtítulo.
+- **A medida**: si ninguna sirve (un contador, un gráfico de barras, una animación del producto), escribir el componente con `crear_componente` (TSX que exporta por defecto un componente con `{ props, marca, duracion, fps, ancho, alto }`, solo react y remotion, movimiento con `useCurrentFrame`, curvas expo o resorte sin rebote). La herramienta lo compila, chequea tipos, revisa imports y lo dibuja en tres cuadros: mirar la hoja y corregir antes de usarlo con `grafico` `a_medida` (`props.componente` = su nombre; `pantallaCompleta: true` si tapa todo).
+- **Mirar siempre** con `cuadros` en el inicio, el medio y el final de cada gráfico antes de entregar.
+- **HyperFrames** (otra herramienta de video con HTML) solo para una apertura larga y muy producida (más de 5 s, con música propia, estilo promo): se arma aparte y entra como un medio más en la principal antes de la primera toma. Para todo lo demás, las plantillas.
+
 ## Señales de mostrar (regla)
 
 Cuando quien habla señala algo con la palabra ("mirá", "fijate", "acá", "este…", "esta…", "te muestro") o con el gesto, **tiene que verse lo señalado, no quien habla**.
@@ -120,24 +185,24 @@ Un armado desde cero no se cierra en una pasada. Antes de dar el pedido por resu
 3. **Texto grande en el gancho** (`destacar` con lo que se dice en los primeros 2 s) y en los datos dichos (cifras, nombre del proyecto), sin repetirlos en el subtítulo.
 4. **Subtítulos** y **cierre** con `inicio: "final"`.
 5. **Ritmo:** `ritmo` con cambio visual cada 1,5 a 3 s (dividir frases largas en una coma, alternar encuadre, golpes en las palabras fuertes).
-6. **Música:** si el proyecto no tiene, elegir una pista provisoria de `biblioteca` y sumarla con `sumar_de_biblioteca` (después `audio` en A1 con `agacharBajoVoz: true` cubriendo toda la pieza y `cortes_al_pulso`). Efectos cortos de la biblioteca en el gancho y los datos, con -9 a -12 dB. Si la biblioteca está vacía, decirlo en la nota. En la entrega avisar que la música es provisoria.
+6. **Música:** si el proyecto no tiene, elegir una con `buscar_musica` (ver "De dónde sacar la música") y sumarla con `sumar_de_biblioteca` o `bajar_musica` (después `audio` en A1 con `agacharBajoVoz: true` cubriendo toda la pieza y `cortes_al_pulso`). Efectos cortos de la biblioteca en el gancho y los datos, con -9 a -12 dB. En la entrega avisar que la música es provisoria y, si la licencia pide crédito, el texto.
 7. **Ningún fundido a negro en el medio:** corte seco entre tramos; el fundido es solo del final.
 8. **Mirar** la hoja de `cuadros --preparado --cortes` y corregir lo que se vea mal antes de confirmar.
 9. **Control con `criterios_reel`** (CLI `editor criterios`): gancho con texto grande en los primeros 2 s, ningún plano de más de 3 s, señales de mostrar con recurso, datos dichos en pantalla, música presente y agachada, cierre con la marca del proyecto, sin texto doble, sin negros y bordes limpios. Corregir lo que falle y volver a correrlo. Desde la pantalla el motor lo hace solo: plan (modelo fuerte), armado, y hasta 4 vueltas de control y corrección (modelo rápido); el pedido lo cierra el motor con el resultado.
 
-## Video generado con IA
+## Material de afuera: archivo y generado con IA (regla)
 
-El editor no genera: incorpora lo que generó un conector que la persona tenga en su cliente (Higgsfield, fal.ai, ElevenLabs u otro por MCP) y lo mezcla con el material real y los gráficos.
+La persona decide qué material puedo usar, por proyecto (Configuración › Material de la IA) y en cada pedido (selector "Material" junto a la caja). Lo miro con `fuentes` antes de buscar o generar; en los pedidos de la pantalla la regla llega en la consigna.
 
-- **Cuándo conviene:** falta un recurso que no se grabó (la señal de mostrar quedó sin imagen), un plano imposible de filmar (aéreo, histórico, abstracto, un producto por dentro) o una apertura. No para reemplazar a la persona ni lo que sí está grabado.
-- **Primero el material real:** `buscar_imagen` con lo que tendría que verse (si está instalada), `cuadros` de cada medio y `biblioteca`. Solo si no hay, se genera.
-- **Con qué:** el conector de generación disponible en esta sesión. Si no hay ninguno, decirlo ("no tengo un conector de video con IA conectado; con Higgsfield o fal.ai lo puedo generar") y no inventar ni simular un clip.
-- **Qué no se genera:** personas reales identificables (ni la persona del video, ni famosos, ni clientes) y logos o marcas de terceros. Personas genéricas, lugares, objetos y fondos sí.
-- **Costo:** si el conector informa el precio o los créditos, avisarlo antes de generar. **Más de 3 clips en una tarea: pedir OK antes.** Pedidos cortos y del formato de la pieza (9:16 para reel, 3 a 5 s por clip).
-- **Al editor:** `sumar_medio` con `url` (la dirección https que devolvió el conector), `servicio`, `modelo`, `pedido` (el prompt usado) y `costo` si se sabe. Lo baja a `medios/` del proyecto, lo analiza y queda marcado "Generado con IA" en el material, en la pista y en la comparación de versiones. Una imagen fija entra como clip de `duracion` segundos con acercamiento lento (sacarlo con `movimiento: false`). Material real bajado de la web: `generadoConIa: false`.
-- **Cómo mezclar:** el clip generado va como plano de recurso (pista arriba de la principal, `silenciado`, `modo: "libre"`) igual que cualquier otro recurso; la voz y la cara siguen siendo lo grabado. Encima, textos y gráficos animados (`texto`, `grafico`) como en cualquier pieza. Una apertura generada puede ir en la principal antes de la primera toma.
-- **Pieza 100 % generada:** a partir de un guion, una escena generada por bloque del guion (en orden en la principal), voz generada (ElevenLabs) o la de la persona en audio, textos grandes en los datos, música agachada y el cierre de marca. Mismo control que un reel: `cuadros`, `ritmo`, `criterios_reel`.
-- Al entregar, decir qué partes son generadas con IA.
+- **Respetar el permiso, siempre:** "Solo mi material" = solo los medios del proyecto. "+ Material de archivo" = también Pexels y Pixabay (`buscar_archivo`, `sumar_de_archivo`). "+ Generar con IA" = también generar (`generar`, con la clave de la persona en fal.ai o Higgsfield). **"Preguntarme antes" (por defecto):** si creo que hace falta material de afuera, no lo sumo: `proponer_material` con el plano concreto (qué se ve y para qué frase), de dónde (servicio y modelo o búsqueda), dónde va y el costo estimado, y cierro con `pedido_preguntar` o termino diciendo qué propuse. Cuando la persona aprueba, el pedido vuelve con "APROBÓ pmN" y paso `aprobacion: "pmN"` (sirve una vez, para ese origen). Si responde "Solo con mi material", lo resuelvo con lo del proyecto. El motor rechaza lo no permitido con `fuente_no_permitida`: no se insiste por otro camino.
+- **Orden:** primero lo real (`buscar_imagen`, `cuadros`, `biblioteca`), después archivo, y recién después generado. No para reemplazar a la persona ni lo que sí está grabado.
+- **Costo antes de generar:** `fuentes` trae los modelos con su costo estimado y el gasto del mes contra el tope; decirlo antes. Más de 3 clips en una tarea: pedir OK. El tope lo pone la persona: si `tope_superado`, no se genera.
+- **Qué no se genera ni se busca:** personas reales identificables (ni la del video, ni famosos, ni clientes) y logos o marcas de terceros. Personas genéricas, lugares, objetos y fondos sí. En archivo, nada con marcas o logos reconocibles.
+- **Cuadro real como punta:** con un modelo "desde un cuadro", `primerCuadro` (y `ultimoCuadro` si el modelo lo admite) con `medio` y segundo del archivo real, para que el plano empiece o termine igual que lo grabado. Pedidos cortos y del formato de la pieza (9:16, 4 a 6 s).
+- **Marcar el origen:** lo generado queda "Generado con IA" con pedido, modelo y costo; lo de archivo, "De archivo · Pexels/Pixabay" con autor y licencia. Con `poner` (desde, hasta) entra como recurso en una pista de video arriba de la principal, silenciado. Al entregar, decir qué partes son generadas y cuáles de archivo (con su autor).
+- **Generado afuera del editor** (un conector de Claude como Higgsfield o fal.ai por MCP): `sumar_medio` con `url`, `servicio`, `modelo`, `pedido`, `costo` y, si hace falta, `aprobacion`. El permiso se respeta igual. Material real bajado de la web: `generadoConIa: false` (cuenta como material de afuera).
+- **Pieza 100 % generada:** solo con "+ Generar con IA" o con la propuesta aprobada. Una escena generada por bloque del guion (en orden en la principal), voz generada o la de la persona, textos grandes en los datos, música agachada y el cierre de marca. Mismo control que un reel: `cuadros`, `ritmo`, `criterios_reel`.
+- Si no hay nada conectado, decirlo ("no tengo fal.ai ni Higgsfield conectados: se conectan en Configuración › Conexiones") y no inventar ni simular un clip.
 
 ## Ritmo de reel
 
@@ -166,7 +231,7 @@ El editor no genera: incorpora lo que generó un conector que la persona tenga e
 
 ## Operaciones
 
-`cortar_por_cita` (pista, medio, cita o desdePalabra y hastaPalabra, hasta?, cerca?, ocurrencia?, en? o despuesDe?, aireAntes?, aireDespues?, encuadre?, caja?, fondo?, zoom?, color?) · `destacar` (cita, texto, color?, ocurrencia?, duracion?, props?) · `agregar` (medio, entrada, salida, en?, modo insertar|sobrescribir|libre) · `mover` · `recortar` (entrada?, salida?, deltaEntrada?, deltaSalida?, arrastrar?) · `dividir` · `borrar` · `transicion` · `texto` · `grafico` (titulo | zocalo | palabra | cierre; inicio número, "final" o "todo") · `subtitulos` · `audio` · `ganancia` · `propiedades` · `pista_agregar` · `pista_borrar` · `cerrar_huecos` · `reordenar` (id, antesDe?: cambia el orden de un tramo de la principal) · `sacar_silencios` · `corte_jl` · `ajustes` (aspecto, fps, audio).
+`cortar_por_cita` (pista, medio, cita o desdePalabra y hastaPalabra, hasta?, cerca?, ocurrencia?, en? o despuesDe?, aireAntes?, aireDespues?, encuadre?, caja?, fondo?, zoom?, color?) · `destacar` (cita, texto, color?, ocurrencia?, duracion?, props?) · `agregar` (medio, entrada, salida, en?, modo insertar|sobrescribir|libre) · `mover` · `recortar` (entrada?, salida?, deltaEntrada?, deltaSalida?, arrastrar?) · `dividir` · `borrar` · `transicion` · `texto` · `grafico` (intro | revelado_logo | separador | llamado | golpe | zocalo | titulo | palabra | logo | cierre | a_medida; inicio número, "final" o "todo"; ver `plantillas_graficos`) · `subtitulos` · `audio` · `ganancia` · `propiedades` · `pista_agregar` · `pista_borrar` · `cerrar_huecos` · `reordenar` (id, antesDe?: cambia el orden de un tramo de la principal) · `sacar_silencios` · `corte_jl` · `ajustes` (aspecto, fps, audio).
 
 ## Editar desde el texto: quitar_palabras y muletillas
 
@@ -195,12 +260,21 @@ El editor no genera: incorpora lo que generó un conector que la persona tenga e
 La persona abre `editor pantalla PROYECTO`, señala algo en la línea de tiempo (un ítem, un rango o un punto) y escribe qué quiere. Cada pedido queda en `pedidos.json` del proyecto. Cuando me dicen "aplicá los pedidos" (o al arrancar una sesión con pedidos pendientes):
 
 1. **Leer.** `editor pedidos PROYECTO --json`: por cada pendiente trae el texto, la variante (`timeline`), a qué apunta, lo que se dice en ese tramo (`dicho`), el ítem como está hoy (`item`), sus vecinos, qué más hay en ese tramo, la revisión vigente y los cambios desde que se pidió. Con eso alcanza: no hace falta mirar la pantalla.
-2. **Entender antes de tocar.** Si el ítem ya no existe (`aviso`) o cambió desde el pedido, releer con `editor ver --timeline X --completo`. Si el pedido es ambiguo y un error cuesta caro, preguntar en vez de adivinar.
+2. **Entender antes de tocar.** Si el ítem ya no existe (`aviso`) o cambió desde el pedido, releer con `editor ver --timeline X --completo`. Partir el pedido en sus **partes verificables**: lo que la persona espera ver al terminar ("cambiá la música por otra para probar, sin borrar la actual, solo silenciala" = otra música sonando en una pista nueva + la actual silenciada en la suya). Si el pedido es ambiguo y un error cuesta caro, preguntar en vez de adivinar.
 3. **Aplicar de a uno**, siempre sobre la revisión vigente de esa variante: `editor preparar --timeline X --revision N --op '{…}'` (o `--ops`). Leer el recibo entero.
 4. **Verificar mirando.** `editor cuadros --timeline X --preparado --tiempos …` con dos o tres cuadros del tramo tocado (el campo `comoSeguir.mirar` ya trae los tiempos) y, si se movió un borde, `editor cuadros --preparado --cortes` y `editor vista` en ese borde. Si cambió audio o duración, `editor medir --preparado`.
 5. **Confirmar con un motivo que cite el pedido**: `editor confirmar --timeline X --motivo "Pedido pd3 (este texto más chico): el gancho baja de 108 a 88 px"`. Ese motivo es lo que la persona lee en el historial y en el aviso de la pantalla.
-6. **Cerrar el pedido**: `editor pedido-resolver pd3 --revision N --nota "qué se hizo y qué se miró"` con la revisión que quedó. Si no corresponde hacerlo: `editor pedido-resolver pd3 --descartar "motivo"`. Nunca dejar un pedido aplicado sin cerrar ni cerrarlo sin haber confirmado.
-7. **No exportar** salvo que el pedido lo diga o me lo pidan. La pantalla se actualiza sola al cambiar la revisión y la persona exporta desde ahí.
+6. **Cerrar el pedido** con uno de cuatro estados, y nunca dejarlo sin cerrar:
+   - **Aplicado** (`pedido_resolver`, CLI `editor pedido-resolver pd3 --revision N --nota "…"`): solo si se cumplió **todo** lo pedido. Lleva `partes`: cada parte con `hecho: true` y cómo se comprobó (qué se vio en `ver` o en `cuadros`). Si una parte no está hecha, el motor lo rechaza.
+   - **Necesita algo de vos** (`pedido_preguntar`, CLI `--preguntar "…"`): falta un insumo (un archivo, un logo) o una decisión. Pregunta corta y concreta, con `opciones` si hay respuestas reales para elegir. La persona contesta en la tarjeta y el mismo pedido vuelve con la conversación.
+   - **No se pudo** (`pedido_no_se_pudo`, CLI `--no-se-pudo "…"`): imposible con lo que hay (material que no existe y no se puede generar). Motivo y qué haría falta.
+   - **Descartado** (`pedido_descartar`): no corresponde (ya estaba hecho, repetido).
+7. **Todo o nada (regla dura).** Nunca dejar la pieza peor que antes por cumplir la mitad: si no se puede poner la música nueva, la actual no se silencia; si no se puede armar la intro, no se toca el gancho. Antes de preguntar o decir que no se pudo, deshacer lo parcial (`deshacer` a la revisión del pedido). Cuando el pedido corre en la pantalla, el editor igual vuelve atrás solo lo que quedó a medias. Antes de rendirse, buscar el insumo con lo que hay: medios del proyecto que no se usan (`estado`), la biblioteca, `buscar_musica`, las plantillas de gráficos, la generación si hay conector.
+8. **Cuánto cambiar según el pedido.** Un pedido de corrección concreto ("este texto más chico", "sacá esta muletilla") cambia lo mínimo. Un pedido creativo o de impacto ("algo copado", "que se note", "mejoras que se noten", "más dinámico", "una intro con motion graphics") pide un cambio **claramente visible** al reproducir: un motion graphic, un cambio de ritmo, un efecto con sonido, un recurso, un texto grande animado. Un ajuste de zoom de 5 a 18 % o cambiar una palabra no cumple un pedido así.
+   - "Cambiá la música para probar" (sin borrar la actual): `musica_alternativa` con otra música (la actual queda silenciada en A1 y la nueva en A2, las dos visibles).
+   - "Una intro", "un separador", "una placa al principio": tramo nuevo con `insertar_espacio` (en un borde, 0 = antes de todo) y un gráfico de pantalla completa en ese hueco. No es cambiar el texto del gancho.
+   - "Mostrá lo que dice acá": recurso del material encima, sobre esa frase.
+9. **No exportar** salvo que el pedido lo diga o me lo pidan. La pantalla se actualiza sola al cambiar la revisión y la persona exporta desde ahí.
 
 **Alcance de un pedido (regla).** Un pedido atado a un elemento solo toca ese elemento y lo que depende de él en el tiempo (lo que se corre por arrastre, los subtítulos y textos atados a sus palabras, el recurso que lo tapa). Un pedido sobre un rango o un punto solo toca lo que está en ese tramo. Si para hacerlo bien hace falta cambiar otra cosa (otra toma, otro plano, la música, un texto de otro lado), **no se hace: se deja propuesto en la nota** del pedido para que la persona lo decida. No se aprovecha un pedido para "mejorar" el resto: entre una versión y la siguiente solo cambia lo pedido.
 

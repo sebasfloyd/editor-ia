@@ -90,7 +90,12 @@ Los proyectos quedan en `Películas/EditorVideo` (Mac) o `Videos\EditorVideo` (W
 
 ## Qué pagás
 
-El editor no cobra aparte. Lo que usás es tu plan de Claude (Pro o Max) para Claude Desktop o Claude Code, o tu plan de ChatGPT para Codex. La transcripción, la voz limpia y el render corren en tu máquina, sin costo por uso. La música no viene incluida: usá la tuya (pedile al agente que la sume al proyecto).
+- **Prueba gratis de 7 días** desde el primer uso en tu compu, con todo funcionando. Lo que exportás en la prueba lleva la marca "Hecho con Editor IA".
+- **Después, USD 29 por mes.** Sin la suscripción podés seguir editando y mirando tus proyectos; para exportar hace falta la licencia. Te suscribís desde el botón "Suscribirme" de la pantalla o en https://descargar.menteai.co/editor/suscribirme, y activás la clave que te llega por mail con "Activar clave".
+- **Viene incluido con la Mente AI:** si tenés la app de la Mente AI activa, el editor queda habilitado sin pagar aparte.
+- La licencia se verifica por internet de vez en cuando. Si estás sin conexión, sigue andando hasta 7 días desde la última verificación; después te pide que te conectes (no hace falta volver a suscribirte).
+
+Aparte está tu plan de Claude (Pro o Max) para Claude Desktop o Claude Code, o tu plan de ChatGPT para Codex, que es lo que usa el agente. La transcripción, la voz limpia y el render corren en tu máquina, sin costo por uso. La música no viene incluida: usá la tuya (pedile al agente que la sume al proyecto).
 
 ## Actualizarlo
 

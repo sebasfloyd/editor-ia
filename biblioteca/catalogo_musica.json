@@ -1,0 +1,889 @@
+{
+  "version": 1,
+  "actualizado": "2026-11-28",
+  "nota": "Catálogo de música instrumental que se baja de la fuente original al elegirla. Este archivo no contiene audio: el audio de Mixkit no se puede redistribuir suelto. Cada persona la baja desde la fuente y la usa bajo su licencia.",
+  "energia": "1 muy tranqui a 5 energía alta",
+  "pistas": [
+    {
+      "id": "mixkit-292",
+      "titulo": "Relax Beat",
+      "artista": "Arulo",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/292/292.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/relax-beat-292/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "tranquila",
+        "ambiente",
+        "relajada",
+        "meditacion"
+      ],
+      "energia": 1,
+      "duracion": 108
+    },
+    {
+      "id": "mixkit-655",
+      "titulo": "Chillax",
+      "artista": "Francisco Alvear",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/655/655.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/chillax-655/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "tranquila",
+        "acustica",
+        "relajada",
+        "reflexiva"
+      ],
+      "energia": 1,
+      "duracion": 144
+    },
+    {
+      "id": "mixkit-640",
+      "titulo": "Smooth Jazz",
+      "artista": "Francisco Alvear",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/640/640.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/smooth-jazz-640/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "tranquila",
+        "lofi",
+        "chill",
+        "jazz",
+        "calida"
+      ],
+      "energia": 2,
+      "duracion": 142
+    },
+    {
+      "id": "mixkit-763",
+      "titulo": "Lo-Fi 01",
+      "artista": "Lily J",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/763/763.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/lo-fi-01-763/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "lofi",
+        "chill",
+        "tranquila",
+        "electronica"
+      ],
+      "energia": 2,
+      "duracion": 102
+    },
+    {
+      "id": "mixkit-766",
+      "titulo": "Lo-Fi 04",
+      "artista": "Lily J",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/766/766.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/lo-fi-04-766/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "lofi",
+        "chill",
+        "corporativa",
+        "relajada"
+      ],
+      "energia": 2,
+      "duracion": 164
+    },
+    {
+      "id": "mixkit-282",
+      "titulo": "Sweet September",
+      "artista": "Arulo",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/282/282.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/sweet-september-282/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "lofi",
+        "hiphop",
+        "chill",
+        "tranquila"
+      ],
+      "energia": 2,
+      "duracion": 99
+    },
+    {
+      "id": "mixkit-1167",
+      "titulo": "Close Up",
+      "artista": "Michael Ramir C.",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/1167/1167.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/close-up-1167/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "corporativa",
+        "negocios",
+        "tecnologia",
+        "positiva"
+      ],
+      "energia": 3,
+      "duracion": 95
+    },
+    {
+      "id": "mixkit-480",
+      "titulo": "Curiosity",
+      "artista": "Diego Nava",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/480/480.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/curiosity-480/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "corporativa",
+        "negocios",
+        "chill",
+        "positiva"
+      ],
+      "energia": 2,
+      "duracion": 100
+    },
+    {
+      "id": "mixkit-729",
+      "titulo": "Pop Track 03",
+      "artista": "Lily J",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/729/729.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/pop-track-03-729/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "corporativa",
+        "pop",
+        "positiva",
+        "jugueton"
+      ],
+      "energia": 3,
+      "duracion": 97
+    },
+    {
+      "id": "mixkit-33",
+      "titulo": "Motivating Mornings",
+      "artista": "Ahjay Stelino",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/33/33.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/motivating-mornings-33/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "corporativa",
+        "motivacional",
+        "negocios",
+        "energia"
+      ],
+      "energia": 4,
+      "duracion": 96
+    },
+    {
+      "id": "mixkit-32",
+      "titulo": "Driving Ambition",
+      "artista": "Ahjay Stelino",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/32/32.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/driving-ambition-32/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "motivacional",
+        "cinematografica",
+        "inspiradora",
+        "esperanza"
+      ],
+      "energia": 3,
+      "duracion": 102
+    },
+    {
+      "id": "mixkit-31",
+      "titulo": "Dreaming Big",
+      "artista": "Ahjay Stelino",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/31/31.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/dreaming-big-31/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "motivacional",
+        "cinematografica",
+        "triunfal",
+        "emotiva"
+      ],
+      "energia": 3,
+      "duracion": 110
+    },
+    {
+      "id": "mixkit-173",
+      "titulo": "Better Times are Coming",
+      "artista": "Alejandro Magaña (A. M.)",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/173/173.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/better-times-are-coming-173/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "motivacional",
+        "electronica",
+        "synthwave",
+        "positiva"
+      ],
+      "energia": 4,
+      "duracion": 100
+    },
+    {
+      "id": "mixkit-1068",
+      "titulo": "K.O.",
+      "artista": "Michael Ramir C.",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/1068/1068.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/k-o-1068/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "energia",
+        "rock",
+        "deportes",
+        "intensa"
+      ],
+      "energia": 5,
+      "duracion": 101
+    },
+    {
+      "id": "mixkit-124",
+      "titulo": "Techno Fest Vibes",
+      "artista": "Alejandro Magaña (A. M.)",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/124/124.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/techno-fest-vibes-124/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "energia",
+        "electronica",
+        "house",
+        "fiesta"
+      ],
+      "energia": 5,
+      "duracion": 134
+    },
+    {
+      "id": "mixkit-836",
+      "titulo": "Let's Move",
+      "artista": "Michael Ramir C.",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/836/836.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/lets-move-836/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "energia",
+        "house",
+        "electronica",
+        "moda"
+      ],
+      "energia": 4,
+      "duracion": 101
+    },
+    {
+      "id": "mixkit-1141",
+      "titulo": "Funky Triplets",
+      "artista": "Michael Ramir C.",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/1141/1141.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/funky-triplets-1141/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "funk",
+        "rnb",
+        "groove",
+        "positiva"
+      ],
+      "energia": 3,
+      "duracion": 108
+    },
+    {
+      "id": "mixkit-872",
+      "titulo": "Gimme that Groove!",
+      "artista": "Michael Ramir C.",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/872/872.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/gimme-that-groove-872/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "funk",
+        "groove",
+        "moda",
+        "positiva"
+      ],
+      "energia": 4,
+      "duracion": 88
+    },
+    {
+      "id": "mixkit-989",
+      "titulo": "Dirty Thinkin'",
+      "artista": "Michael Ramir C.",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/989/989.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/dirty-thinkin-989/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "funk",
+        "energia",
+        "motivacional",
+        "vientos"
+      ],
+      "energia": 4,
+      "duracion": 89
+    },
+    {
+      "id": "mixkit-738",
+      "titulo": "Hip Hop 02",
+      "artista": "Lily J",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/738/738.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/hip-hop-02-738/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "hiphop",
+        "piano",
+        "relajada",
+        "positiva"
+      ],
+      "energia": 3,
+      "duracion": 115
+    },
+    {
+      "id": "mixkit-876",
+      "titulo": "Like a Loop Machine",
+      "artista": "Michael Ramir C.",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/876/876.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/like-a-loop-machine-876/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "hiphop",
+        "loop",
+        "urbana",
+        "seria"
+      ],
+      "energia": 3,
+      "duracion": 129
+    },
+    {
+      "id": "mixkit-369",
+      "titulo": "Need for speed",
+      "artista": "Arulo",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/369/369.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/need-for-speed-369/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "hiphop",
+        "trap",
+        "urbana",
+        "decidida"
+      ],
+      "energia": 4,
+      "duracion": 98
+    },
+    {
+      "id": "mixkit-1168",
+      "titulo": "Coffee or Tea",
+      "artista": "Michael Ramir C.",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/1168/1168.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/coffee-or-tea-1168/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "electronica",
+        "tecnologia",
+        "positiva",
+        "corporativa"
+      ],
+      "energia": 3,
+      "duracion": 125
+    },
+    {
+      "id": "mixkit-175",
+      "titulo": "Digital Clouds",
+      "artista": "Alejandro Magaña (A. M.)",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/175/175.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/digital-clouds-175/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "electronica",
+        "chill",
+        "tecnologia",
+        "futurista"
+      ],
+      "energia": 3,
+      "duracion": 101
+    },
+    {
+      "id": "mixkit-543",
+      "titulo": "A New Life",
+      "artista": "Eugenio Mininni",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/543/543.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/a-new-life-543/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "cinematografica",
+        "orquesta",
+        "esperanza",
+        "emotiva"
+      ],
+      "energia": 2,
+      "duracion": 99
+    },
+    {
+      "id": "mixkit-846",
+      "titulo": "I Won't surrender",
+      "artista": "Michael Ramir C.",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/846/846.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/i-wont-surrender-846/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "cinematografica",
+        "trailer",
+        "epica",
+        "tension"
+      ],
+      "energia": 4,
+      "duracion": 114
+    },
+    {
+      "id": "mixkit-22",
+      "titulo": "Piano Reflections",
+      "artista": "Ahjay Stelino",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/22/22.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/piano-reflections-22/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "emotiva",
+        "piano",
+        "reflexiva",
+        "melancolica"
+      ],
+      "energia": 2,
+      "duracion": 199
+    },
+    {
+      "id": "mixkit-587",
+      "titulo": "Discover",
+      "artista": "Eugenio Mininni",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/587/587.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/discover-587/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "emotiva",
+        "piano",
+        "cinematografica",
+        "esperanza"
+      ],
+      "energia": 2,
+      "duracion": 144
+    },
+    {
+      "id": "mixkit-5",
+      "titulo": "Feeling Happy",
+      "artista": "Ahjay Stelino",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/5/5.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/feeling-happy-5/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "alegre",
+        "acustica",
+        "pop",
+        "infantil"
+      ],
+      "energia": 3,
+      "duracion": 148
+    },
+    {
+      "id": "mixkit-1076",
+      "titulo": "Smile",
+      "artista": "Michael Ramir C.",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/1076/1076.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/smile-1076/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "alegre",
+        "acustica",
+        "divertida",
+        "suave"
+      ],
+      "energia": 3,
+      "duracion": 97
+    },
+    {
+      "id": "mixkit-158",
+      "titulo": "Happy Times",
+      "artista": "Alejandro Magaña (A. M.)",
+      "fuente": "Mixkit",
+      "url": "https://assets.mixkit.co/music/158/158.mp3",
+      "pagina": "https://mixkit.co/free-stock-music/happy-times-158/",
+      "licencia": {
+        "nombre": "Mixkit Stock Music Free License",
+        "url": "https://mixkit.co/license/#musicFree",
+        "resumen": "Uso comercial en videos, redes, YouTube, podcasts y anuncios sin atribución. No permitida en TV, radio, CD/DVD ni videojuegos, ni para remixar o registrar en Content ID. No se redistribuye suelta: se baja de Mixkit."
+      },
+      "atribucion": null,
+      "etiquetas": [
+        "alegre",
+        "pop",
+        "motivacional",
+        "positiva"
+      ],
+      "energia": 4,
+      "duracion": 100
+    },
+    {
+      "id": "incompetech-carefree",
+      "titulo": "Carefree",
+      "artista": "Kevin MacLeod",
+      "fuente": "incompetech",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+      "pagina": "https://incompetech.com/music/royalty-free/music.html",
+      "licencia": {
+        "nombre": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "resumen": "Uso comercial permitido, incluso TV y radio, con crédito obligatorio en la pieza o su descripción."
+      },
+      "atribucion": "\"Carefree\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+      "etiquetas": [
+        "alegre",
+        "ukelele",
+        "divertida",
+        "positiva"
+      ],
+      "energia": 3,
+      "duracion": 205
+    },
+    {
+      "id": "incompetech-wallpaper",
+      "titulo": "Wallpaper",
+      "artista": "Kevin MacLeod",
+      "fuente": "incompetech",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3",
+      "pagina": "https://incompetech.com/music/royalty-free/music.html",
+      "licencia": {
+        "nombre": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "resumen": "Uso comercial permitido, incluso TV y radio, con crédito obligatorio en la pieza o su descripción."
+      },
+      "atribucion": "\"Wallpaper\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+      "etiquetas": [
+        "tranquila",
+        "corporativa",
+        "electronica",
+        "suave"
+      ],
+      "energia": 2,
+      "duracion": 220
+    },
+    {
+      "id": "incompetech-inspired",
+      "titulo": "Inspired",
+      "artista": "Kevin MacLeod",
+      "fuente": "incompetech",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inspired.mp3",
+      "pagina": "https://incompetech.com/music/royalty-free/music.html",
+      "licencia": {
+        "nombre": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "resumen": "Uso comercial permitido, incluso TV y radio, con crédito obligatorio en la pieza o su descripción."
+      },
+      "atribucion": "\"Inspired\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+      "etiquetas": [
+        "motivacional",
+        "emotiva",
+        "piano",
+        "inspiradora"
+      ],
+      "energia": 3,
+      "duracion": 286
+    },
+    {
+      "id": "incompetech-local-forecast-elevator",
+      "titulo": "Local Forecast - Elevator",
+      "artista": "Kevin MacLeod",
+      "fuente": "incompetech",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast%20-%20Elevator.mp3",
+      "pagina": "https://incompetech.com/music/royalty-free/music.html",
+      "licencia": {
+        "nombre": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "resumen": "Uso comercial permitido, incluso TV y radio, con crédito obligatorio en la pieza o su descripción."
+      },
+      "atribucion": "\"Local Forecast - Elevator\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+      "etiquetas": [
+        "lofi",
+        "jazz",
+        "tranquila",
+        "lounge"
+      ],
+      "energia": 2,
+      "duracion": 189
+    },
+    {
+      "id": "incompetech-investigations",
+      "titulo": "Investigations",
+      "artista": "Kevin MacLeod",
+      "fuente": "incompetech",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3",
+      "pagina": "https://incompetech.com/music/royalty-free/music.html",
+      "licencia": {
+        "nombre": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "resumen": "Uso comercial permitido, incluso TV y radio, con crédito obligatorio en la pieza o su descripción."
+      },
+      "atribucion": "\"Investigations\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+      "etiquetas": [
+        "cinematografica",
+        "suspenso",
+        "misterio",
+        "tension"
+      ],
+      "energia": 3,
+      "duracion": 94
+    },
+    {
+      "id": "incompetech-airport-lounge",
+      "titulo": "Airport Lounge",
+      "artista": "Kevin MacLeod",
+      "fuente": "incompetech",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Airport%20Lounge.mp3",
+      "pagina": "https://incompetech.com/music/royalty-free/music.html",
+      "licencia": {
+        "nombre": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "resumen": "Uso comercial permitido, incluso TV y radio, con crédito obligatorio en la pieza o su descripción."
+      },
+      "atribucion": "\"Airport Lounge\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+      "etiquetas": [
+        "tranquila",
+        "jazz",
+        "lounge",
+        "relajada"
+      ],
+      "energia": 1,
+      "duracion": 308
+    },
+    {
+      "id": "incompetech-funkorama",
+      "titulo": "Funkorama",
+      "artista": "Kevin MacLeod",
+      "fuente": "incompetech",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funkorama.mp3",
+      "pagina": "https://incompetech.com/music/royalty-free/music.html",
+      "licencia": {
+        "nombre": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "resumen": "Uso comercial permitido, incluso TV y radio, con crédito obligatorio en la pieza o su descripción."
+      },
+      "atribucion": "\"Funkorama\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+      "etiquetas": [
+        "funk",
+        "groove",
+        "energia",
+        "positiva"
+      ],
+      "energia": 4,
+      "duracion": 202
+    },
+    {
+      "id": "incompetech-hyperfun",
+      "titulo": "Hyperfun",
+      "artista": "Kevin MacLeod",
+      "fuente": "incompetech",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hyperfun.mp3",
+      "pagina": "https://incompetech.com/music/royalty-free/music.html",
+      "licencia": {
+        "nombre": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "resumen": "Uso comercial permitido, incluso TV y radio, con crédito obligatorio en la pieza o su descripción."
+      },
+      "atribucion": "\"Hyperfun\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+      "etiquetas": [
+        "energia",
+        "alegre",
+        "divertida",
+        "rapida"
+      ],
+      "energia": 5,
+      "duracion": 233
+    },
+    {
+      "id": "incompetech-floating-cities",
+      "titulo": "Floating Cities",
+      "artista": "Kevin MacLeod",
+      "fuente": "incompetech",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Floating%20Cities.mp3",
+      "pagina": "https://incompetech.com/music/royalty-free/music.html",
+      "licencia": {
+        "nombre": "Creative Commons Atribución 4.0 (CC BY 4.0)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "resumen": "Uso comercial permitido, incluso TV y radio, con crédito obligatorio en la pieza o su descripción."
+      },
+      "atribucion": "\"Floating Cities\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+      "etiquetas": [
+        "cinematografica",
+        "emotiva",
+        "ambiente",
+        "esperanza"
+      ],
+      "energia": 2,
+      "duracion": 184
+    }
+  ]
+}

@@ -11,6 +11,7 @@
 
 ## Que se instalan en tu máquina (no vienen en el repo)
 
+- **Música del catálogo** (`biblioteca/catalogo_musica.json`): el repo trae solo la lista (título, artista, dirección de la fuente, licencia y crédito), nunca el audio. Cada pista se baja de su fuente al elegirla y se usa bajo su licencia: Mixkit Stock Music Free License (videos, redes y anuncios sin crédito; no TV, radio, CD/DVD ni videojuegos) o Creative Commons Atribución 4.0 (con el crédito de `atribucion`). Detalle en `biblioteca/LEEME.md` y `licencias/musica.md`.
 - **Remotion** (`remotion`, `@remotion/renderer`, remotion.dev): motor de gráficos y render. Licencia propia: gratis para personas y empresas de hasta 3 personas; las más grandes necesitan una licencia de empresa (remotion.pro). Se instala con npm al correr `instalar`.
 - **capcut-cli** (licencia MIT): ida y vuelta con CapCut.
 - **React** y **React DOM** (licencia MIT).
